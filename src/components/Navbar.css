@@ -1,0 +1,148 @@
+/* Navbar Styles */
+.navbar {
+  background-color: var(--primary-color);
+  padding: 15px 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.nav-logo {
+  color: var(--light-text);
+  text-decoration: none;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-menu {
+  margin-left: 20px;
+}
+
+.nav-menu a {
+  color: var(--light-text);
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 1.1em;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: var(--accent-color);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-right span {
+  color: var(--light-text);
+  margin-right: 15px;
+}
+
+.nav-right span.nav-username {
+  color: var(--light-text);
+  margin-right: 15px;
+}
+
+.nav-button,
+.nav-button-outline {
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+  font-weight: bold;
+}
+
+.nav-button {
+  background-color: var(--accent-color);
+  color: black;
+  border: 1px solid var(--accent-color);
+}
+
+.nav-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.nav-button-outline {
+  background-color: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  margin-left: 10px;
+}
+
+.nav-button-outline:hover {
+  background-color: var(--accent-color);
+  color: black;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--primary-color);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mobile-menu a,
+.mobile-menu button {
+  color: white;
+  text-decoration: none;
+  font-size: 1.2em;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.mobile-menu hr {
+  width: 100%;
+  border-color: var(--accent-color);
+  margin: 10px 0;
+}
+
+/* Responsive Navbar */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+  .nav-right {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .mobile-menu {
+    display: flex;
+  }
+}

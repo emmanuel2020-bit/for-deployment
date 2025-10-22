@@ -1,0 +1,47 @@
+/* Services Page Styles */
+.services-page,
+.barbers-page {
+  text-align: center;
+}
+
+.services-page h1,
+.barbers-page h1 {
+  margin-bottom: 30px;
+  font-size: 2.5em;
+}
+
+.services-list,
+.barbers-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.service-card,
+.barber-card {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: left;
+}
+
+.service-card:hover,
+.barber-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h2,
+.barber-card h2 {
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: var(--primary-color);
+}
+
+.service-card p,
+.barber-card p {
+  margin-bottom: 10px;
+}
