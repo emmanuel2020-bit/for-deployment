@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { login } from "../services/api";
+import { AuthContext } from "../contexts/AuthContext";
 import "../components/forms.css";
 
 const LoginPage = () => {
@@ -9,6 +9,7 @@ const LoginPage = () => {
     password: "",
   });
   const [error, setError] = useState(null);
+  const { login } = useContext(AuthContext);
 
   const { email, password } = formData;
   const navigate = useNavigate();
@@ -22,11 +23,16 @@ const LoginPage = () => {
     e.preventDefault();
     setError(null);
     try {
-      const response = await login({ email, password });
-      if (response.data && response.data.token) {
-        localStorage.setItem("user", JSON.stringify(response.data));
-        alert("Login successful!");
-        navigate("/");
+      const user = await login({ email, password });
+      if (user) {
+        // Redirect based on role
+        if (user.role === "admin") {
+          navigate("/admin/dashboard");
+        } else if (user.role === "barber") {
+          navigate("/barber/dashboard");
+        } else {
+          navigate("/");
+        }
       }
     } catch (err) {
       const message =

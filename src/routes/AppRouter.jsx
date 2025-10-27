@@ -7,6 +7,9 @@ import AppointmentsPage from "../pages/AppointmentsPage";
 import ServicesPage from "../pages/ServicesPage";
 import BarbersPage from "../pages/BarbersPage";
 import BookAppointmentPage from "../pages/BookAppointmentPage";
+import AdminDashboardPage from "../pages/AdminDashboardPage";
+import BarberDashboardPage from "../pages/BarberDashboardPage";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRouter = () => {
   return (
@@ -18,6 +21,22 @@ const AppRouter = () => {
       <Route path="/book-appointment" element={<BookAppointmentPage />} />
       <Route path="/services" element={<ServicesPage />} />
       <Route path="/barbers" element={<BarbersPage />} />
+      <Route
+        path="/admin/dashboard"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/barber/dashboard"
+        element={
+          <ProtectedRoute role="barber">
+            <BarberDashboardPage />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 };

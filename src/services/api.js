@@ -34,5 +34,18 @@ export const getBarbers = () => api.get("/barbers");
 export const bookAppointment = (appointmentData) =>
   api.post("/appointments", appointmentData);
 export const getAppointments = () => api.get("/appointments");
+export const updateAppointmentStatus = (id, status) =>
+  api.patch(`/appointments/${id}/status`, { status });
+
+// Barber Profile
+export const getMyBarberProfile = () => api.get("/barbers/profile/me");
+export const updateMyBarberProfile = (profileData) =>
+  api.put("/barbers/profile/me", profileData);
+
+// Admin
+export const getAllUsers = () => api.get("/admin/users");
+export const updateBarberStatus = (id, status) =>
+  api.patch(`/admin/barbers/${id}/status`, { status });
+export const deleteBarber = (id) => api.delete(`/admin/barbers/${id}`);
 
 export default api;
